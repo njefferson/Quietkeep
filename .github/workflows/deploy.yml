@@ -84,7 +84,7 @@ jobs:
       # step in the SAME job, and this was the same job. This step now lives in a
       # job that publishes nothing and holds no credential, and the job that
       # publishes sets up no runtime.
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
