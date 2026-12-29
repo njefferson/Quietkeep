@@ -1706,6 +1706,10 @@ Q-QK-1: the spelling check, the package script spelling:check, reads tracked fil
 
 Q-QK-2: the product drawing of 12 November 2026, which is kept outside the repository, fills a sheet's dates and its put-down setting from a fixed set chosen by the thing's id, so one sheet shows a date that disagrees with what Now says of the same thing, and a setting that does not match the thing's place; a defect of the drawing only and not of the product statement, to put right in any later drawing.
 
+Q-QK-3: from the promote of 3.28.2 the file .github/dependabot.yml stands on the default branch, so GitHub opens Dependabot pull requests, each on a branch named dependabot/ that GitHub makes. The commit of the promote record gave both entries of the file a target-branch of staging, so its version updates open against staging. A security update, where the repository has those on, is still raised against main, and so is a version update opened in the minutes before that commit reached main; each of those is left unmerged, because one merged there puts a commit on main that staging lacks and the next promote is then not a fast-forward. No session merges a pull request, so how an update lands on staging, and what is done with one raised against main, is not settled, and it waits on a page that settles it.
+
+Q-QK-4: no cold read has been run of the releases 3.26.2 to 3.28.2, which were promoted together; the newest cold read in these notes is the seventh, of production at 3.24.1. A cold reader is given the deployed address and nothing else, and a step of the page that promoted them was given that page, which describes them, so it could not carry one; a page of its own that holds the address alone can, where a worker's browser reaches the host.
+
 ## Open questions
 
 Owner input needed. Recorded rather than guessed. **Nothing below has been
@@ -2237,7 +2241,55 @@ a real one looks like, and the fixture was three-quarters filed until 2.32.0.
   `ac0d40e`, Deploy and Spine both green on that exact SHA — the Deploy only
   after a fresh dispatch, because the push-triggered run failed at startup and
   re-running it reproduced that.
-- **PRODUCTION CARRIES 3.26.1**, promoted 2026-09-18 at `adb443c`, carrying six
+- **PRODUCTION CARRIES 3.28.2**, promoted 2026-12-28 at `4ef6005`, carrying six
+  releases: 3.26.2, 3.27.0, 3.27.1, 3.28.0, 3.28.1 and 3.28.2. A fast-forward:
+  `main` was an ancestor of the staging head, so the commit promoted is the
+  commit staging carried, with no merge commit and no second tree to compare.
+  Verified before the push by Spine run 994 on that commit, green by head SHA
+  and read by step-level conclusions across both jobs, and by `a11y-fresh` run
+  on that commit, which is the check the commit hook makes on `main`, where it
+  REFUSES rather than notes. No cold read of these six releases has been run:
+  the newest in these notes is the seventh, of production at 3.24.1. These
+  notes record no pass on a device for any of the six before the promote.
+
+  **3.26.2** - the Sync edition no longer says that nothing about its reader is
+  collected. Three places said so, and the manual and the version-one note are
+  corrected with them.
+
+  **3.27.0** - *The weeks ahead* stands above the doors: this week a day at a
+  time, then anything else dated in the next thirty days, with a thing that
+  runs between two dates drawn as a stretch. Who is waited on and what is still
+  to sort are on the same screen. The days-ahead list, the calendar file and
+  this block read one shared rule for which day a date puts a thing on.
+
+  **3.27.1** - the way into sorting is back on a phone's first screen: a day
+  with nothing on it is not listed, a day shows three things and says how many
+  more, and the two lists that grow stand under the doors.
+
+  **3.28.0** - *Worth a look* lists roles from the one longest since anything
+  was done under it, three at a time, with a button to all of them. It is an
+  order worked out from what is already held: nothing is counted, colored or
+  stored for it, and opening or reading is not an act. The Menu button is one
+  step later in the page.
+
+  **3.28.1** - a long role name wraps inside that list at the narrowest width
+  with the largest text, and the button to every role stays within the screen.
+
+  **3.28.2** - the set to try things on shows the weeks ahead and the list of
+  roles working. All of it is invented, and every date is counted from the
+  moment the set is made.
+
+  **Carried by the same push, and not releases:** the move to the hub's way of
+  working of 2026-11-13 (the short `CLAUDE.md`, and hooks and checks that read
+  the hub's copy in the container), so a session that starts from `main` now
+  starts with it; the hub pin, the tracked commit hooks, the doctrine marker
+  and the branch sweep caller of 2026-11-04; the workflow security fixes of
+  2026-10-31 (four template injections and three persisted credentials) in
+  the Deploy, Relay and Spine workflows; the Deploy workflow as two jobs; the
+  workflow audit, the Block register gate with its first entry and the Ubuntu
+  24.04 pin in the Spine; `.github/dependabot.yml`; seven decision records of
+  November 2026, ADR-0127 and ADR-0128.
+- **Superseded, and kept for the record: 3.26.1**, promoted 2026-09-18 at `adb443c`, carrying six
   releases: 3.24.6, 3.24.7, 3.24.8, 3.25.0, 3.26.0 and 3.26.1. Verified before
   the merge by Spine run 951 on `546256a` — the head being merged — both jobs
   and all fifty-three real steps green by step-level conclusion, with the only
@@ -4725,7 +4777,20 @@ a real one looks like, and the fixture was three-quarters filed until 2.32.0.
   same push — recorded that way rather than as a reading of a host nobody read.
   V-15's route: a session still cannot fetch any `pages.dev` host from here, the
   proxy answers 403 at CONNECT.
-- **https://quietkeep.pages.dev** — production, **3.26.1** — promoted at
+- **https://quietkeep.pages.dev** — production, **3.28.2** — promoted at
+  `4ef6005` on 2026-12-28, carrying six: 3.26.2 (the Sync edition no
+  longer says that nothing about its reader is collected), 3.27.0 (*The weeks
+  ahead* above the doors, a stretch for a thing that runs between two dates,
+  and one shared rule for which day a date puts a thing on), 3.27.1 (the way
+  into sorting back on a phone's first screen), 3.28.0 (*Worth a look* lists
+  roles from the one longest since anything was done under it), 3.28.1 (that
+  list kept inside a narrow screen at the largest text) and 3.28.2 (the set to
+  try things on shows both parts working). A fast-forward: `main` was an
+  ancestor of the staging head, so the commit promoted is the commit staging
+  carried; Spine green by head SHA on that commit, run 994, read by step-level
+  conclusions across both jobs, and `a11y-fresh` run on that commit before the
+  push. The same push carried the move to the hub's way of working of
+  2026-11-13. Before it, 3.26.1 was promoted at
   `adb443c` on 2026-09-18, carrying six: 3.24.6 and 3.24.7 (the way back out of
   a job, the empty Next-up title no longer pretending to be a button, and both
   stripped on the worst day with the rest of the navigation), 3.24.8 (one
